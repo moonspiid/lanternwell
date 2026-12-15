@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#05060b">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lanternwell — descend, gather, don't be seen</title>
+<meta name="description" content="Lanternwell is a free browser roguelike: one lantern, a well that keeps going down, and moths that follow the light. Dim the lantern and they lose you, but so do you.">
+<link rel="canonical" href="https://moonspiid.github.io/lanternwell/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lanternwell">
+<meta property="og:title" content="Lanternwell — a one-lantern descent">
+<meta property="og:description" content="A free browser roguelike. One lantern, a well that keeps going down, and moths that follow the light. Dim it and they lose you, but so do you.">
+<meta property="og:image" content="https://moonspiid.github.io/lanternwell/store/cover-630x500.png">
+<meta property="og:image:width" content="630">
+<meta property="og:image:height" content="500">
+<meta property="og:url" content="https://moonspiid.github.io/lanternwell/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lanternwell — a one-lantern descent">
+<meta name="twitter:description" content="A free browser roguelike: one lantern, a well that keeps going down, and moths that follow the light.">
+<meta name="twitter:image" content="https://moonspiid.github.io/lanternwell/store/cover-630x500.png">
+<meta name="author" content="moonspiid">
+<meta name="keywords" content="browser game, html5 game, free roguelike, dark atmospheric game, procedural generation, one lantern, play in browser, mobile game">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoGame",
+"name":"Lanternwell",
+"url":"https://moonspiid.github.io/lanternwell/",
+"image":"https://moonspiid.github.io/lanternwell/store/cover-630x500.png",
+"description":"A free browser roguelike: one lantern, a well that keeps going down, and moths that follow the light.",
+"genre":["Roguelike","Horror","Atmospheric"],
+"gamePlatform":["Web browser","Android","iOS"],
+"applicationCategory":"Game",
+"operatingSystem":"Any",
+"playMode":"SinglePlayer",
+"author":{"@type":"Person","name":"moonspiid","url":"https://x.com/moonspiid"},
+"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2304050a'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23ffb454'/%3E%3C/svg%3E">
+<style>
+  html,body{margin:0;height:100%;background:#04050a;color:#f4e9d2;overflow:hidden;
+    font-family:ui-monospace,Menlo,Consolas,monospace;touch-action:none;overscroll-behavior:none;
+    -webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+  canvas{display:block;width:100vw;height:100vh;touch-action:none;cursor:crosshair}
+  #pad{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));
+    --pad-gap:5px;--pad-small:52px;--pad-dim:calc(2 * var(--pad-small) + var(--pad-gap));
+    display:none;grid-template-columns:repeat(3,auto);grid-template-rows:repeat(3,auto);
+    gap:var(--pad-gap);align-items:end;justify-items:end;z-index:5}
+  body.touch.run #pad{display:grid}
+  #pad button{appearance:none;border:1px solid rgba(255,180,84,.45);background:rgba(10,13,20,.8);color:#f4e9d2;
+    font:700 12px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;border-radius:999px;
+    display:grid;place-items:center;padding:0}
+  #pad button{touch-action:none}
+  #pad button.press,#pad button.on{background:rgba(255,180,84,.28);border-color:#ffb454;color:#ffd39a}
+  #pad button:focus{outline:none}
+  #pad button:focus-visible{outline:1px solid #ffb454;outline-offset:2px}
+  #pad .dim{grid-area:2/2/4/4;align-self:end;justify-self:end;width:var(--pad-dim);height:var(--pad-dim);font-size:13px;color:#ffcf70}
+  #pad .small{width:var(--pad-small);height:var(--pad-small);font-size:10px;color:#8d8168}
+  /* Two small buttons on the left, two on top: the L wraps DIM's top-left. */
+  #pad .small:nth-child(1){grid-area:2/1}
+  #pad .small:nth-child(2){grid-area:1/2}
+  #pad .small:nth-child(3){grid-area:1/3}
+  #pad .small:nth-child(4){grid-area:3/1}
+  #dpad{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(18px,env(safe-area-inset-bottom));
+    display:none;grid-template-columns:repeat(3,54px);grid-template-rows:repeat(3,54px);gap:5px;z-index:5}
+  body.touch.run #dpad{display:grid}
+  #dpad button{appearance:none;border:1px solid rgba(255,180,84,.45);background:rgba(10,13,20,.8);
+    color:#ffd39a;font:700 20px ui-monospace,Menlo,Consolas,monospace;border-radius:14px;padding:0;
+    display:grid;place-items:center;touch-action:none}
+  #dpad button.on{background:rgba(255,180,84,.28);border-color:#ffb454;color:#fff3dd}
+  #dpad .up{grid-area:1/2}#dpad .left{grid-area:2/1}#dpad .right{grid-area:2/3}#dpad .down{grid-area:3/2}
+  #pauseBtn{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));
+    display:none;appearance:none;border:1px solid rgba(255,180,84,.45);background:rgba(10,13,20,.8);
+    color:#ffd39a;font:700 11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;
+    border-radius:999px;padding:12px 18px;z-index:6}
+  body.run #pauseBtn{display:block}
+  body.touch #pauseBtn{display:none}
+  body.paused #pauseBtn{border-color:#ffb454;color:#fff3dd}
+  #credit{position:fixed;left:0;right:0;bottom:max(8px,env(safe-area-inset-bottom));text-align:center;
+    font:600 10px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;color:#6f6552;
+    text-decoration:none;z-index:4;transition:color .2s}
+  #credit:hover,#credit:focus{color:#ffb454}
+  body.run #credit{opacity:0;pointer-events:none}
+  #follow{position:fixed;inset:0;display:none;place-items:center;z-index:12;padding:16px;
+    overflow:auto;background:rgba(4,5,10,.72);backdrop-filter:blur(2px)}
+  #follow.on{display:grid}
+  #follow .card{box-sizing:border-box;width:min(340px,100%);padding:22px 20px 18px;border:1px solid rgba(255,180,84,.5);
+    border-radius:18px;background:rgba(10,13,20,.97);text-align:center;
+    box-shadow:0 18px 60px rgba(0,0,0,.6);animation:pop .22s ease-out}
+  @keyframes pop{from{transform:translateY(10px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+  #follow .floor{font:700 10px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.18em;color:#8d8168}
+  #follow p{margin:12px 0 18px;font:600 14px/1.5 ui-monospace,Menlo,Consolas,monospace;color:#f4e9d2}
+  #follow p b{color:#ffb454}
+  #follow .row{display:flex;flex-direction:column;gap:8px}
+  #follow a,#follow button{appearance:none;box-sizing:border-box;display:block;width:100%;padding:12px 10px;border-radius:999px;
+    font:700 11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;text-decoration:none;cursor:pointer}
+  #follow a{background:#ffb454;color:#1a1206;border:1px solid #ffb454}
+  #follow button{background:transparent;color:#b9ad95;border:1px solid rgba(255,180,84,.35)}
+
+  #settingsBtn{position:fixed;top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));
+    display:none;appearance:none;border:1px solid rgba(255,180,84,.45);background:rgba(10,13,20,.8);
+    color:#ffd39a;font:700 10px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;
+    border-radius:999px;padding:9px 12px;z-index:9}
+  body.title #settingsBtn,body.end #settingsBtn{display:block}
+  body.cover #titleActions,body.cover #settingsBtn,body.cover #settings{display:none!important}
+  #titleActions{position:fixed;left:50%;bottom:max(40px,calc(env(safe-area-inset-bottom) + 32px));
+    transform:translateX(-50%);display:none;flex-direction:row;gap:8px;align-items:stretch;z-index:7;
+    width:min(520px,calc(100% - 24px))}
+  body.title #titleActions,body.end #titleActions{display:flex}
+  #titleActions button{appearance:none;flex:1;min-width:0;padding:12px 8px;border-radius:999px;
+    font:700 9px ui-monospace,Menlo,Consolas,monospace;letter-spacing:0;cursor:pointer;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #continueBtn{background:#ffb454;color:#1a1206;border:1px solid #ffb454}
+  #dailyBtn{background:rgba(10,13,20,.9);color:#ffd39a;border:1px solid rgba(255,180,84,.45)}
+  #continueBtn[hidden]{display:none}
+  #settings{position:fixed;inset:0;display:none;place-items:center;z-index:14;padding:16px;
+    overflow:auto;background:rgba(4,5,10,.78);backdrop-filter:blur(2px)}
+  #settings.on{display:grid}
+  #settings .card{box-sizing:border-box;width:min(360px,100%);padding:22px 20px 18px;border:1px solid rgba(255,180,84,.5);
+    border-radius:18px;background:rgba(10,13,20,.97);box-shadow:0 18px 60px rgba(0,0,0,.6)}
+  #settings .floor{font:700 10px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.18em;color:#8d8168;text-align:center}
+  #settings label{display:grid;grid-template-columns:1fr auto;gap:4px 10px;margin:16px 0 0;
+    font:700 11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;color:#b9ad95;text-align:left}
+  #settings output{color:#ffb454}
+  #settings input[type=range]{grid-column:1/-1;width:100%;height:32px;accent-color:#ffb454;background:transparent}
+  #settings .row{margin-top:18px}
+  #settings button{appearance:none;width:100%;padding:12px 10px;border-radius:999px;
+    font:700 11px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.1em;cursor:pointer;
+    background:transparent;color:#b9ad95;border:1px solid rgba(255,180,84,.35)}
+  @media (max-width:560px){
+    #dpad{grid-template-columns:repeat(3,44px);grid-template-rows:repeat(3,44px);gap:4px;left:max(10px,env(safe-area-inset-left))}
+    #dpad button{border-radius:11px;font-size:15px}
+    #pad{--pad-gap:4px;--pad-small:44px;right:max(10px,env(safe-area-inset-right))}
+    #pad .small{font-size:9px}
+    #pad .dim{font-size:12px}
+  }
+  @media (max-width:370px){
+    #dpad{grid-template-columns:repeat(3,40px);grid-template-rows:repeat(3,40px);gap:3px}
+    #pad{--pad-gap:3px;--pad-small:40px}
+    #pad .dim{font-size:11px}
+  }
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<button id="settingsBtn" type="button" aria-label="Audio settings">SETTINGS</button>
+<div id="titleActions">
+  <button id="continueBtn" type="button" hidden>CONTINUE</button>
+  <button id="dailyBtn" type="button">DAILY</button>
+</div>
+<div id="settings" role="dialog" aria-modal="true" aria-label="Audio settings">
+  <div class="card">
+    <div class="floor">AUDIO</div>
+    <label>MUSIC <output id="musicOut">100</output><input id="musicVol" type="range" min="0" max="100" step="1" value="100"></label>
+    <label>EFFECTS <output id="sfxOut">100</output><input id="sfxVol" type="range" min="0" max="100" step="1" value="100"></label>
+    <label>MOTHS <output id="mothOut">60</output><input id="mothVol" type="range" min="0" max="100" step="1" value="60"></label>
+    <div class="row"><button id="settingsClose" type="button">CLOSE</button></div>
+  </div>
+</div>
+<div id="dpad">
+  <button class="up" data-dir="up" aria-label="Move forward">&#9650;</button>
+  <button class="left" data-dir="left" aria-label="Move left">&#9664;</button>
+  <button class="right" data-dir="right" aria-label="Move right">&#9654;</button>
+  <button class="down" data-dir="down" aria-label="Move back">&#9660;</button>
+</div>
+<button id="pauseBtn" data-act="pause">PAUSE</button>
+<div id="follow" role="dialog" aria-modal="true" aria-label="Follow the game on X">
+  <div class="card">
+    <div class="floor" id="followFloor">FLOOR 2</div>
+    <p>If you like Lanternwell, don't forget to follow <b>@moonspiid</b> on X.</p>
+    <div class="row">
+      <a href="https://x.com/moonspiid" target="_blank" rel="noopener" data-follow="link">FOLLOW @moonspiid</a>
+      <button type="button" data-follow="close">KEEP GOING</button>
+    </div>
+  </div>
+</div>
+<a id="credit" href="https://x.com/moonspiid" target="_blank" rel="noopener">© 2026 moonspiid</a>
+<div id="pad">
+  <button class="small" data-act="pause">PAUSE</button>
+  <button class="small" data-act="mute">MUTE</button>
+  <button class="small" data-act="full">FULL</button>
+  <button class="small" data-act="settings">SET</button>
+  <button class="dim" data-act="dim">DIM</button>
+</div>
+<script>
+  if ('serviceWorker' in navigator && window.top === window) {
+    // Reload once when a new worker takes over a page that was already controlled,
+    // so a phone holding an old build switches to the new one on the next visit.
+    let swapped = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (swapped) return;
+      swapped = true;
+      // Storage can be blocked (private mode). Skip the reload in that case:
+      // the new worker still takes over, and we avoid a reload loop.
+      let n;
+      try { n = +(sessionStorage.getItem('swReloads') || 0); } catch { return; }
+      if (n >= 2) return;
+      try { sessionStorage.setItem('swReloads', n + 1); } catch { return; }
+      location.reload();
+    });
+    // The query string is the cache version. A phone still holding an older worker
+    // sees a new script URL here and installs this one instead of staying stuck on
+    // the old cache.
+    navigator.serviceWorker.register('sw.js?v=21', { updateViaCache: 'none' }).catch(() => {});
+  }
+</script>
+<script type="module" src="./src/main.js?v=21"></script>
+</body>
+</html>
