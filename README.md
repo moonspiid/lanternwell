@@ -11,6 +11,17 @@ your reach shrinks to a candle and your steps slow down.
 **[Play Lanternwell in your browser](https://moonspiid.github.io/lanternwell/)** —
 no download, no install, works on desktop and on a phone.
 
+## Download
+
+Get the desktop and Android versions from the
+**[v1.0 release](https://github.com/moonspiid/lanternwell/releases/tag/v1.0)**:
+
+| Platform | File |
+| --- | --- |
+| Android | [Lanternwell-Android-v1.0.apk](https://github.com/moonspiid/lanternwell/releases/download/v1.0/Lanternwell-Android-v1.0.apk) |
+| Windows | [Lanternwell-Windows-x64.zip](https://github.com/moonspiid/lanternwell/releases/download/v1.0/Lanternwell-Windows-x64.zip) |
+| Linux | [Lanternwell-Linux-x64.tar.gz](https://github.com/moonspiid/lanternwell/releases/download/v1.0/Lanternwell-Linux-x64.tar.gz) |
+
 ![A flare crossing the room while the moths scatter](store/screenshot-1.png)
 
 ![Deeper down: more moths, more ways to be found](store/screenshot-2.png)
