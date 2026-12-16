@@ -202,9 +202,9 @@
     // The query string is the cache version. A phone still holding an older worker
     // sees a new script URL here and installs this one instead of staying stuck on
     // the old cache.
-    navigator.serviceWorker.register('sw.js?v=21', { updateViaCache: 'none' }).catch(() => {});
+    navigator.serviceWorker.register('sw.js?v=1.0', { updateViaCache: 'none' }).catch(() => {});
   }
 </script>
-<script type="module" src="./src/main.js?v=21"></script>
+<script type="module" src="./src/main.js?v=1.0"></script>
 </body>
 </html>

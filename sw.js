@@ -1,6 +1,6 @@
 // One version number for both the cache name and the module query strings.
 // Keep it in sync with the ?v=NN URLs in index.html.
-const VERSION = '21';
+const VERSION = '1.0';
 const CACHE = `lanternwell-v${VERSION}`;
 const ASSETS = [
   './',

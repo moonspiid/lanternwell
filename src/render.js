@@ -1,7 +1,7 @@
 // The well: stone, one lantern, and whatever the lantern wakes up.
-import { view, isCompact } from './view.js?v=21';
-import { TILE } from './world.js?v=21';
-import { drawSprite, SPRITE } from './sprite.js?v=21';
+import { view, isCompact } from './view.js?v=1.0';
+import { TILE } from './world.js?v=1.0';
+import { drawSprite, SPRITE } from './sprite.js?v=1.0';
 
 export const UI = {
   ink: '#f4e9d2',

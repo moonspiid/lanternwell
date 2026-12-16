@@ -29,7 +29,7 @@ Get the desktop and Android versions from the
 ![The title screen: one bearer, one lantern](store/screenshot-3.png)
 
 
-## What's new in v21
+## What's new in v1.0
 
 - **Audio settings** — separate Music, Effects and Moths sliders; the mix is saved
   between runs.
@@ -42,7 +42,7 @@ Get the desktop and Android versions from the
   broken state.
 - **Touch controls** — double-tap and synthetic click suppression, plus the D-pad
   and action buttons arranged around DIM.
-- **Offline cache** — one service-worker version with `?v=21` asset URLs; a new
+- **Offline cache** — one service-worker version with `?v=1.0` asset URLs; a new
   build replaces the old cache instead of getting stuck on it.
 - **Private browsing** — a `sessionStorage` failure no longer causes a reload loop.
 - **State cleanup** — duplicate `stepDist` / `steps` keys removed.

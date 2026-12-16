@@ -1,10 +1,10 @@
 // Lanternwell: one lantern, a well that keeps going down, and moths that like light.
-import { makeFloor, repairFloor, solidAt, moveWithWalls, rngFrom } from './world.js?v=21';
-import { view, resize } from './view.js?v=21';
-import { render } from './render.js?v=21';
-import { installInput, move, held } from './input.js?v=21';
+import { makeFloor, repairFloor, solidAt, moveWithWalls, rngFrom } from './world.js?v=1.0';
+import { view, resize } from './view.js?v=1.0';
+import { render } from './render.js?v=1.0';
+import { installInput, move, held } from './input.js?v=1.0';
 import { initAudio, resumeAudio, toggleMute, isMuted, sfx, setDrone, setHiss, audioState, stepSound,
-  startMusic, tickMusic, setMusicState, getVolumes, setMusicVolume, setSfxVolume, setMothVolume } from './audio.js?v=21';
+  startMusic, tickMusic, setMusicState, getVolumes, setMusicVolume, setSfxVolume, setMothVolume } from './audio.js?v=1.0';
 
 const canvas = document.getElementById('game');
 const ctx = canvas.getContext('2d');
